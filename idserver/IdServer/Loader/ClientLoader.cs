@@ -29,6 +29,7 @@ namespace IdServer.Loader
                 Enabled = options.Enabled,
                 ClientId = options.ClientId,
                 RequireClientSecret = options.RequireClientSecret,
+                RequirePkce = options.RequirePkce,
                 ClientName = options.ClientName,
                 ClientUri = options.ClientUri,
                 LogoUri = options.LogoUri,
@@ -44,8 +45,7 @@ namespace IdServer.Loader
                 AccessTokenLifetime = options.AccessTokenLifetime,
                 AuthorizationCodeLifetime = options.AuthorizationCodeLifetime,
                 IncludeJwtId = options.IncludeJwtId,
-                AlwaysSendClientClaims = options.AlwaysSendClientClaims,
-                PrefixClientClaims = options.PrefixClientClaims
+                AlwaysSendClientClaims = options.AlwaysSendClientClaims
             };
 
             if (options.ClientSecrets.Any())
@@ -76,7 +76,7 @@ namespace IdServer.Loader
             
             if (options.Claims.Any())
             {
-                client.Claims = options.Claims;
+                client.Claims = options.Claims.Select(c => new ClientClaim(c.Type, c.Value, c.ValueType)).ToList();
             }
             
             if (options.AllowedCorsOrigins.Any())
