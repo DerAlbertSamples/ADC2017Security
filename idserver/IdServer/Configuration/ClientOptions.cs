@@ -35,6 +35,12 @@ namespace IdServer.Configuration
         public bool RequireClientSecret { get; set; } = false;
 
         /// <summary>
+        /// Specifies whether PKCE (code_challenge) is required at the authorize endpoint. Defaults to <c>false</c>
+        /// (IdentityServer4 4.x defaults to <c>true</c>; the sample OpenId clients do not send a code challenge).
+        /// </summary>
+        public bool RequirePkce { get; set; } = false;
+
+        /// <summary>
         /// Client display name (used for logging and consent screen)
         /// BTW: The NetFiles Version has no consent screen
         /// </summary>
