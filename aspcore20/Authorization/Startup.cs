@@ -41,7 +41,7 @@ namespace Authorization
                 .AddScoped<IAuthorizationHandler, MinimumAgeRequirementHandler>()
                 .AddScoped<IAuthorizationHandler, InvoiceAuthorizationRequirementHandler>();
             
-            services.AddMvc();
+            services.AddMvc(o => o.EnableEndpointRouting = false);
         }
 
         // This method gets called by the runtime. Use this method to configure the HTTP request pipeline.

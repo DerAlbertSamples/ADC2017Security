@@ -85,7 +85,7 @@ namespace OpenId
 
             AddSecondOpenIdConfiguration(authBuilder);
 
-            services.AddMvc();
+            services.AddMvc(o => o.EnableEndpointRouting = false);
         }
 
 

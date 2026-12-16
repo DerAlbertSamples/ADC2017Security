@@ -36,7 +36,7 @@ namespace DataProtection
                     o.LoginPath = "/Login";
                     o.AccessDeniedPath = "/Denied";
                 });
-            services.AddMvc()
+            services.AddMvc(o => o.EnableEndpointRouting = false)
                 .AddRazorPagesOptions(o =>
                 {
                     o.Conventions.AuthorizePage("/Encrypt");
