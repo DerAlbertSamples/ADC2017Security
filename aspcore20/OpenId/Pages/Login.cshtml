@@ -16,13 +16,13 @@
                 <h4>Identity Provider auswählen.</h4>
                 <hr/>
                 <div asp-validation-summary="All" class="text-danger"></div>
-                <div class="form-group">
+                <div class="mb-3">
                     <label asp-for="Input.AuthenticationScheme"></label>
                     <select asp-for="Input.AuthenticationScheme" class="form-control" asp-items="@Model.Schemes"></select>
                     <span asp-validation-for="Input.AuthenticationScheme" class="text-danger"></span>
                 </div>
-                <div class="form-group">
-                    <button type="submit" class="btn btn-default">Log in</button>
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-secondary">Log in</button>
                 </div>
             </form>
         </section>
