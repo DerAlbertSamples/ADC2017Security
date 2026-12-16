@@ -122,7 +122,7 @@ namespace OpenId.Controllers
                 // Alle Claimsctions ausführen, diese löschen z.b. nicht benötigte Claims für Cookies.
                 foreach (var action in options.ClaimActions)
                 {
-                    action.Run(null, claimsIdentity, null);
+                    action.Run(System.Text.Json.JsonDocument.Parse("{}").RootElement, claimsIdentity, null);
                 }
 
                 principal.AddIdentity(claimsIdentity);
